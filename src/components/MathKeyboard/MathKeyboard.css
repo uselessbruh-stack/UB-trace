@@ -1,0 +1,67 @@
+.math-keyboard {
+  border-top: 1px solid #333;
+}
+
+.math-keyboard__header {
+  padding: 8px 12px;
+  border-bottom: 1px solid #2a2a2a;
+  background: #1e1e1e;
+}
+
+.math-keyboard__title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #666;
+}
+
+.math-keyboard__grid {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.math-keyboard__row {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.math-keyboard__key {
+  flex: 1;
+  min-width: 32px;
+  max-width: 56px;
+  padding: 6px 2px;
+  background: #222;
+  border: 1px solid #333;
+  color: #bbb;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.math-keyboard__key:hover {
+  background: #2a2a2a;
+  color: #eee;
+  border-color: #555;
+}
+
+.math-keyboard__key:active {
+  background: #333;
+}
+
+.math-keyboard__key:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: -1px;
+}
+
+.math-keyboard__key--fn {
+  font-size: 10px;
+  color: #a0a070;
+}
+
+.math-keyboard__key--fn:hover {
+  color: #d0d090;
+}

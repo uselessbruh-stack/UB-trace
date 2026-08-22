@@ -1,0 +1,163 @@
+/* ═══════════════════════════════════════════════════════════════
+   UB-TRACE — Global Styles
+   Retro scientific workstation aesthetic
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap');
+
+/* ── Reset ────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'IBM Plex Mono', 'Courier New', 'Consolas', monospace;
+  font-size: 12px;
+  color: #ccc;
+  background: #161616;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* ── App Layout ───────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: #161616;
+}
+
+.app__workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────── */
+
+.app__sidebar {
+  width: 340px;
+  min-width: 280px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #333;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+
+.app__sidebar-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Graph Area ───────────────────────────────────────────────── */
+
+.app__graph {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Tablets portrait / small laptops */
+@media (max-width: 900px) {
+  .app__sidebar {
+    width: 280px;
+    min-width: 240px;
+  }
+}
+
+/* Mobile / narrow tablets — switch to vertical layout */
+@media (max-width: 700px) {
+  .app__workspace {
+    flex-direction: column-reverse;
+  }
+
+  .app__sidebar {
+    width: 100%;
+    min-width: unset;
+    max-width: unset;
+    border-right: none;
+    border-top: 1px solid #333;
+    max-height: 50vh;
+  }
+
+  .app__graph {
+    min-height: 40vh;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 375px) {
+  .app__sidebar {
+    max-height: 55vh;
+  }
+
+  .app__graph {
+    min-height: 35vh;
+  }
+}
+
+/* ── CRT Vignette Effect (subtle) ─────────────────────────────── */
+
+.app__graph::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 60%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+/* ── Focus visible global ─────────────────────────────────────── */
+
+:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: 1px;
+}
+
+/* ── Selection ────────────────────────────────────────────────── */
+
+::selection {
+  background: #3a3020;
+  color: #e0c880;
+}

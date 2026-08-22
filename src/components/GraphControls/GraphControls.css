@@ -1,0 +1,72 @@
+.graph-controls {
+  border-top: 1px solid #333;
+}
+
+.graph-controls__header {
+  padding: 8px 12px;
+  border-bottom: 1px solid #2a2a2a;
+  background: #1e1e1e;
+}
+
+.graph-controls__title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #666;
+}
+
+.graph-controls__buttons {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.graph-controls__group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.graph-controls__btn {
+  background: #222;
+  border: 1px solid #333;
+  color: #999;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: background-color 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.graph-controls__btn:hover {
+  background: #2a2a2a;
+  color: #ddd;
+  border-color: #555;
+}
+
+.graph-controls__btn:active {
+  background: #333;
+}
+
+.graph-controls__btn:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: -1px;
+}
+
+.graph-controls__btn--active {
+  color: #a0b080;
+  border-color: #556644;
+}
+
+.graph-controls__btn--active:hover {
+  color: #c0d0a0;
+}
+
+.graph-controls__viewport-info {
+  padding: 4px 12px 8px;
+  display: flex;
+  gap: 12px;
+  font-size: 10px;
+  color: #555;
+}

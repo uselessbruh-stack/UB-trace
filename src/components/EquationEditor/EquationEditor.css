@@ -1,0 +1,332 @@
+.equation-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.equation-editor__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #333;
+  background: #1e1e1e;
+}
+
+.equation-editor__title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #888;
+  font-weight: 500;
+}
+
+.equation-editor__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Live/Manual toggle switch ────────────────────────────── */
+
+.equation-editor__live-toggle {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.equation-editor__live-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.equation-editor__live-track {
+  position: relative;
+  width: 28px;
+  height: 14px;
+  background: #333;
+  border-radius: 7px;
+  border: 1px solid #444;
+  transition: background 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.equation-editor__live-thumb {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  background: #777;
+  border-radius: 50%;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.equation-editor__live-checkbox:checked + .equation-editor__live-track {
+  background: #1a3a1e;
+  border-color: #2a5a30;
+}
+
+.equation-editor__live-checkbox:checked + .equation-editor__live-track .equation-editor__live-thumb {
+  transform: translateX(14px);
+  background: #6dba6d;
+}
+
+.equation-editor__live-checkbox:focus-visible + .equation-editor__live-track {
+  outline: 1px solid #e0a850;
+  outline-offset: 1px;
+}
+
+.equation-editor__live-label {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #666;
+  font-weight: 600;
+  min-width: 38px;
+}
+
+.equation-editor__add-btn {
+  background: transparent;
+  border: 1px solid #444;
+  color: #aaa;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 3px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.equation-editor__add-btn:hover {
+  border-color: #888;
+  color: #ddd;
+}
+
+.equation-editor__add-btn:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: 1px;
+}
+
+.equation-editor__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  max-height: 320px;
+}
+
+/* ── Equation Row ─────────────────────────────────────────── */
+
+.equation-row {
+  padding: 10px 12px;
+  border-bottom: 1px solid #282828;
+  transition: background-color 0.15s;
+}
+
+.equation-row--focused {
+  background: #222;
+}
+
+.equation-row__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.equation-row__label-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.equation-row__index {
+  font-size: 11px;
+  color: #666;
+}
+
+.equation-row__index sub {
+  font-size: 9px;
+}
+
+.equation-row__mode-badge {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #556;
+  background: #1a1a2a;
+  border: 1px solid #334;
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.equation-row__mode-badge--parametric {
+  color: #6a8;
+  background: #1a2a1e;
+  border-color: #2a4a30;
+}
+
+.equation-row__mode-badge--polar {
+  color: #a8b;
+  background: #2a1a2a;
+  border-color: #4a2a4a;
+}
+
+.equation-row__mode-badge--implicit {
+  color: #6ab;
+  background: #1a2229;
+  border-color: #2a3a48;
+}
+
+.equation-row__mode-badge--multi {
+  color: #a86;
+  background: #2a1e1a;
+  border-color: #4a302a;
+}
+
+.equation-row__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.equation-row__color-picker {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1px solid #444;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.equation-row__color-picker::-webkit-color-swatch-wrapper {
+  padding: 1px;
+}
+
+.equation-row__color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 1px;
+}
+
+.equation-row__btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  transition: color 0.15s;
+}
+
+.equation-row__btn:hover {
+  color: #ddd;
+}
+
+.equation-row__btn:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: 1px;
+}
+
+.equation-row__btn--off {
+  color: #444;
+}
+
+.equation-row__btn--remove {
+  font-size: 11px;
+  color: #665555;
+}
+
+.equation-row__btn--remove:hover {
+  color: #cc6666;
+}
+
+/* ── Input ────────────────────────────────────────────────── */
+
+.equation-row__input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.equation-row__input {
+  flex: 1;
+  background: #181818;
+  border: 1px solid #333;
+  color: #ddd;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 13px;
+  padding: 6px 8px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.equation-row__input--full {
+  min-width: 0;
+}
+
+.equation-row__input:focus {
+  border-color: #666;
+}
+
+.equation-row__input::placeholder {
+  color: #3a3a3a;
+  font-style: italic;
+  font-size: 11px;
+}
+
+.equation-row__plot-btn {
+  background: #2a2a2a;
+  border: 1px solid #444;
+  color: #aaa;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  flex-shrink: 0;
+}
+
+.equation-row__plot-btn:hover {
+  background: #333;
+  color: #e0a850;
+  border-color: #e0a850;
+}
+
+.equation-row__plot-btn:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: 1px;
+}
+
+.equation-row__plot-btn:active {
+  background: #3a3020;
+}
+
+/* ── Error ────────────────────────────────────────────────── */
+
+.equation-row__error {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #cc6666;
+  padding: 2px 0;
+}
+
+/* ── Progress bar ─────────────────────────────────────────── */
+
+.equation-row__progress {
+  margin-top: 4px;
+  height: 2px;
+  background: #222;
+  overflow: hidden;
+}
+
+.equation-row__progress-bar {
+  height: 100%;
+  transition: width 0.05s linear;
+}

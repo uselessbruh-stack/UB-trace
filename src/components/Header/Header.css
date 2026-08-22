@@ -1,0 +1,53 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  height: 36px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  flex-shrink: 0;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-header__logo {
+  font-size: 16px;
+  color: #e0a850;
+  line-height: 1;
+}
+
+.app-header__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #ccc;
+  margin: 0;
+}
+
+.app-header__version {
+  font-size: 9px;
+  color: #555;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.app-header__subtitle {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #555;
+}
+
+@media (max-width: 600px) {
+  .app-header__subtitle {
+    display: none;
+  }
+
+  .app-header {
+    padding: 0 12px;
+  }
+}

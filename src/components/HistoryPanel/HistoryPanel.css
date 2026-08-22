@@ -1,0 +1,122 @@
+.history-panel {
+  border-top: 1px solid #333;
+}
+
+.history-panel__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1e1e1e;
+  border: none;
+  border-bottom: 1px solid #2a2a2a;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.history-panel__toggle:hover {
+  background: #222;
+}
+
+.history-panel__toggle:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: -1px;
+}
+
+.history-panel__title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #666;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  flex: 1;
+}
+
+.history-panel__count {
+  font-size: 10px;
+  color: #555;
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+.history-panel__arrow {
+  font-size: 10px;
+  color: #555;
+}
+
+.history-panel__list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.history-panel__empty {
+  padding: 12px;
+  font-size: 11px;
+  color: #444;
+  text-align: center;
+  font-style: italic;
+}
+
+.history-panel__item {
+  padding: 8px 12px;
+  border-bottom: 1px solid #222;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.1s;
+}
+
+.history-panel__item:hover {
+  background: #252525;
+}
+
+.history-panel__item:focus-visible {
+  outline: 1px solid #e0a850;
+  outline-offset: -1px;
+}
+
+.history-panel__item-expr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #bbb;
+  padding-right: 20px;
+  word-break: break-all;
+}
+
+.history-panel__item-color {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.history-panel__item-meta {
+  font-size: 9px;
+  color: #555;
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+  padding-left: 14px;
+}
+
+.history-panel__item-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: #444;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color 0.15s;
+}
+
+.history-panel__item-remove:hover {
+  color: #cc6666;
+}
+
+.history-panel__item-remove:focus-visible {
+  outline: 1px solid #e0a850;
+}
