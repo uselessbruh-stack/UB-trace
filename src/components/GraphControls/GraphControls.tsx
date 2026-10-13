@@ -40,7 +40,7 @@ export const GraphControls: React.FC = () => {
   };
 
   const handleReset = () => {
-    dispatch({ type: 'RESET_VIEWPORT' });
+    dispatch({ type: 'RESET_GRAPH' });
   };
 
   const handleFit = () => {

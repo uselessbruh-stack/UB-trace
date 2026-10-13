@@ -33,6 +33,7 @@ type Action =
   | { type: 'REMOVE_EQUATION'; id: string }
   | { type: 'SET_VIEWPORT'; viewport: Viewport }
   | { type: 'RESET_VIEWPORT' }
+  | { type: 'RESET_GRAPH' }
   | { type: 'TOGGLE_GRID' }
   | { type: 'TOGGLE_AXES' }
   | { type: 'TOGGLE_LABELS' }
@@ -125,6 +126,16 @@ function reducer(state: GraphState, action: Action): GraphState {
 
     case 'RESET_VIEWPORT':
       return { ...state, settings: { ...state.settings, viewport: { ...DEFAULT_VIEWPORT } } };
+
+    case 'RESET_GRAPH': {
+      const id = `eq-${nextEqId++}`;
+      return {
+        ...initialState,
+        equations: [createEquation(id, '', 0)],
+        focusedEquationId: id,
+        settings: { ...DEFAULT_GRAPH_SETTINGS },
+      };
+    }
 
     case 'TOGGLE_GRID':
       return {
